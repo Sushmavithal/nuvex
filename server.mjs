@@ -209,7 +209,7 @@ export function createAppServer({ env = process.env, enableWebLookup = true } = 
 if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
   loadDotEnv();
   const port = Number(process.env.PORT || 3000);
-  const host = process.env.HOST || '127.0.0.1';
+  const host = '0.0.0.0';
   const server = createAppServer();
   server.listen(port, host, () => {
     console.log(`AI Chatbox running at http://${host}:${port}`);
