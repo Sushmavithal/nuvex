@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexus AI — Smart Chatbox</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarOverlay" class="sidebar-overlay" hidden></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Chat history">
+      <div class="sidebar-header">
+        <button id="newChatBtn" class="btn-new-chat" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 5v14M5 12h14" stroke-linecap="round" />
+          </svg>
+          <span>New chat</span>
+        </button>
+        <button id="closeSidebarBtn" class="icon-btn mobile-only" type="button" aria-label="Close sidebar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="sidebar-section-label">Recent Chats</div>
+      <nav id="chatList" class="chat-list" aria-label="Conversations"></nav>
+
+      <div class="sidebar-footer">
+        <button id="themeToggleBtn" class="sidebar-action-btn" type="button">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" stroke-linecap="round" />
+          </svg>
+          <span id="themeLabel">Light mode</span>
+        </button>
+
+        <button id="openSettingsBtn" class="sidebar-action-btn" type="button">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+          <span>AI Settings & API Key</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="openSidebarBtn" class="icon-btn" type="button" aria-label="Toggle sidebar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round" />
+            </svg>
+          </button>
+          <div class="brand">
+            <span class="brand-dot"></span>
+            <span class="brand-title">Nexus AI</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button id="providerPill" class="provider-pill" type="button" title="Configure AI provider">
+            <span class="status-indicator"></span>
+            <span id="providerPillText">Checking engine...</span>
+          </button>
+        </div>
+      </header>
+
+      <section id="chatContainer" class="chat-container">
+        <div id="welcomeView" class="welcome-view">
+          <div class="welcome-logo">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 2L14.8 8.6L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.6L12 2Z" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h1>What can I help you with today?</h1>
+          <p class="welcome-subtitle">
+            Ask any question — science, coding, math, history, writing, or everyday help.
+            Works out of the box and supports Gemini, OpenAI, Groq, Anthropic, and Ollama.
+          </p>
+
+          <div class="prompt-grid">
+            <button class="prompt-card" type="button" data-prompt="Explain how photosynthesis works in simple terms.">
+              <strong>Science & Learning</strong>
+              <span>Explain how photosynthesis works in simple terms</span>
+            </button>
+            <button class="prompt-card" type="button" data-prompt="Calculate (245 * 18) + sqrt(144) - 15% of 200">
+              <strong>Math Solver</strong>
+              <span>Calculate (245 * 18) + sqrt(144) - 15% of 200</span>
+            </button>
+            <button class="prompt-card" type="button" data-prompt="Who invented the World Wide Web?">
+              <strong>General Knowledge</strong>
+              <span>Who invented the World Wide Web?</span>
+            </button>
+            <button class="prompt-card" type="button" data-prompt="Write a clean JavaScript function to debounce user input with an example.">
+              <strong>Coding Assistant</strong>
+              <span>Write a clean JavaScript debounce function</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="messagesList" class="messages-list" hidden></div>
+      </section>
+
+      <footer class="composer-wrapper">
+        <form id="chatForm" class="composer-box">
+          <textarea
+            id="promptInput"
+            rows="1"
+            placeholder="Ask anything... (Enter to send, Shift+Enter for new line)"
+            autocomplete="off"
+          ></textarea>
+          <div class="composer-actions">
+            <button id="stopBtn" class="stop-btn" type="button" hidden title="Stop generating">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <rect x="6" y="6" width="12" height="12" rx="2" />
+              </svg>
+              <span>Stop</span>
+            </button>
+            <button id="sendBtn" class="send-btn" type="submit" aria-label="Send message" disabled>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 19V5M5 12l7-7 7 7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </form>
+        <p class="composer-hint">
+          AI responses can make mistakes. Verify important facts.
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="settingsTitle">AI Provider & Settings</h2>
+        <button id="closeSettingsBtn" class="icon-btn" type="button" aria-label="Close settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="settingsForm" class="modal-body">
+        <div class="field">
+          <label for="providerSelect">AI Provider</label>
+          <select id="providerSelect">
+            <option value="auto">Auto (Server .env key or Built-in Free Mode)</option>
+            <option value="gemini">Google Gemini (Free API key at aistudio.google.com)</option>
+            <option value="openai">OpenAI (ChatGPT API)</option>
+            <option value="groq">Groq (Fast Llama / Mixtral)</option>
+            <option value="openrouter">OpenRouter</option>
+            <option value="anthropic">Anthropic Claude</option>
+            <option value="ollama">Local Ollama (Free, runs offline)</option>
+            <option value="custom">Custom OpenAI-Compatible Endpoint</option>
+            <option value="knowledge">Built-in Free Knowledge Mode (Wikipedia + Math)</option>
+          </select>
+        </div>
+
+        <div class="field" id="apiKeyField">
+          <label for="apiKeyInput">API Key <span class="label-hint">(stored in your browser only)</span></label>
+          <div class="input-row">
+            <input id="apiKeyInput" type="password" placeholder="Paste your API key (optional if set in .env)" />
+            <button id="toggleKeyVisibility" class="btn-secondary" type="button">Show</button>
+          </div>
+        </div>
+
+        <div class="field" id="modelField">
+          <label for="modelInput">Model Name <span class="label-hint">(leave blank for provider default)</span></label>
+          <input id="modelInput" type="text" placeholder="e.g. gemini-3.5-flash-lite, gpt-4o-mini, llama3.2" />
+        </div>
+
+        <div class="field" id="baseUrlField" hidden>
+          <label for="baseUrlInput">Base URL</label>
+          <input id="baseUrlInput" type="url" placeholder="http://127.0.0.1:11434" />
+        </div>
+
+        <div class="field">
+          <label for="systemPromptInput">System Instructions</label>
+          <textarea id="systemPromptInput" rows="3" placeholder="Customize how the AI behaves..."></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button id="resetSettingsBtn" class="btn-secondary" type="button">Reset Defaults</button>
+          <button class="btn-primary" type="submit">Save Settings</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "ai-chatbox",
+  "version": "1.0.0",
+  "description": "ChatGPT-style AI Chatbox website with multi-provider LLM streaming and built-in knowledge fallback",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
